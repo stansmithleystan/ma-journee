@@ -20,7 +20,7 @@ body {
   color: var(--ink);
   font: 16px/1.45 system-ui, -apple-system, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
   overflow-x: clip;
-  padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
   -webkit-tap-highlight-color: transparent;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -37,23 +37,13 @@ svg { display: block; }
 /* ---- En-tête ---- */
 .bar0 {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 8px;
   padding-top: calc(14px + env(safe-area-inset-top));
   position: relative;
   z-index: 2;
 }
-.rb {
-  flex: none;
-  width: 52px; height: 52px;
-  border-radius: 50%;
-  border: 1px solid #ffffff1f;
-  background: #ffffff14;
-  display: grid; place-items: center;
-  backdrop-filter: blur(10px);
-}
-.rb svg { width: 26px; height: 26px; }
 .grp3 {
   display: flex; gap: 2px;
   border: 1px solid #ffffff1f; background: #ffffff14;
@@ -202,23 +192,9 @@ main { display: grid; gap: 16px; padding-top: 18px; }
 .hint { font-size: 13px; color: var(--mute); margin: 8px 0 0; }
 .chips .hint { margin: 0; }
 
-/* ---- Barre flottante et toast ---- */
-.dock {
-  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-  display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 40px;
-  background: #2a2a31cc; border: 1px solid #ffffff1f;
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 12px 30px #0008; z-index: 5;
-}
-.db { width: 56px; height: 56px; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; }
-.db svg { width: 26px; height: 26px; }
-.main {
-  height: 56px; border: 0; border-radius: 28px; background: var(--grad); color: #fff;
-  font-size: 18px; font-weight: 500; padding: 0 24px; display: flex; align-items: center; gap: 10px;
-}
-.main svg { width: 22px; height: 22px; }
+/* ---- Toast ---- */
 .toast {
-  position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   width: max-content; max-width: calc(100% - 32px);
   background: #2a2a31; border-radius: 18px; padding: 10px 10px 10px 16px;
   display: flex; gap: 12px; align-items: center; min-height: 52px;

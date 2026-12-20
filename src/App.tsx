@@ -351,15 +351,12 @@ function Main({ onReady }: { onReady: () => void }) {
     <View style={st.root}>
       <ScrollView
         ref={scroll}
-        contentContainerStyle={[st.wrap, { paddingTop: ins.top + 14, paddingBottom: ins.bottom + 120 }]}
+        contentContainerStyle={[st.wrap, { paddingTop: ins.top + 14, paddingBottom: ins.bottom + 40 }]}
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
       >
         {/* Barre du haut */}
         <View style={st.bar0}>
-          <Pressable style={st.rb} onPress={openForm} accessibilityRole="button" accessibilityLabel="Ajouter une activité">
-            <Icon name="plus" size={26} width={2.4} />
-          </Pressable>
           <View style={st.grp3}>
             <Pressable style={st.grpBtn} onPress={() => goTo(shift(cur, -1))} accessibilityLabel="Jour précédent">
               <Icon name="left" width={2.4} />
@@ -594,7 +591,7 @@ function Main({ onReady }: { onReady: () => void }) {
 
       {/* Toast */}
       {toast && (
-        <View style={[st.toast, { bottom: ins.bottom + 100 }]} accessibilityLiveRegion="polite">
+        <View style={[st.toast, { bottom: ins.bottom + 24 }]} accessibilityLiveRegion="polite">
           <Text style={[st.flexShrink, st.ink]}>{toast.msg}</Text>
           {toast.undo && (
             <Pressable style={st.toastBtn} onPress={undo}>
@@ -605,20 +602,6 @@ function Main({ onReady }: { onReady: () => void }) {
         </View>
       )}
 
-      {/* Barre flottante */}
-      <View style={[st.dock, { bottom: ins.bottom + 16 }]}>
-        <Pressable style={st.db} onPress={() => goTo(shift(cur, -1))} accessibilityLabel="Jour précédent">
-          <Icon name="left" size={26} width={2} />
-        </Pressable>
-        <Pressable style={st.main} onPress={openForm} accessibilityRole="button">
-          <GradFill />
-          <Icon name="plus" size={22} width={2.6} />
-          <Text style={st.mainTxt}>Ajouter</Text>
-        </Pressable>
-        <Pressable style={st.db} onPress={() => goTo(shift(cur, 1))} accessibilityLabel="Jour suivant">
-          <Icon name="right" size={26} width={2} />
-        </Pressable>
-      </View>
 
       {calOpen && (
         <Calendar
@@ -685,17 +668,7 @@ const st = StyleSheet.create({
   white: { color: '#fff' },
   bold: { fontWeight: '600', color: C.ink, fontSize: 16 },
   h2: { fontSize: 22, fontWeight: '600', color: C.ink, marginBottom: 12 },
-  bar0: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  rb: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    borderWidth: 1,
-    borderColor: '#ffffff1f',
-    backgroundColor: '#ffffff14',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  bar0: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center' },
   grp3: {
     flexDirection: 'row',
     gap: 2,
@@ -837,28 +810,4 @@ const st = StyleSheet.create({
     ...Platform.select({ ios: { shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 12, shadowOffset: { width: 0, height: 8 } }, android: { elevation: 10 } }),
   },
   toastBtn: { minHeight: 40, borderRadius: 12, paddingHorizontal: 12, justifyContent: 'center', overflow: 'hidden' },
-  dock: {
-    position: 'absolute',
-    alignSelf: 'center',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    padding: 8,
-    borderRadius: 40,
-    backgroundColor: '#2a2a31f0',
-    borderWidth: 1,
-    borderColor: '#ffffff1f',
-    ...Platform.select({ ios: { shadowColor: '#000', shadowOpacity: 0.55, shadowRadius: 15, shadowOffset: { width: 0, height: 12 } }, android: { elevation: 12 } }),
-  },
-  db: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center' },
-  main: {
-    height: 58,
-    borderRadius: 29,
-    paddingHorizontal: 26,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    overflow: 'hidden',
-  },
-  mainTxt: { color: '#fff', fontSize: 18, fontWeight: '500' },
 });

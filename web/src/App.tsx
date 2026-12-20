@@ -301,9 +301,6 @@ export default function App() {
     <>
       <div className="wrap">
         <header className="bar0">
-          <button className="rb" onClick={openForm} aria-label="Ajouter une activité">
-            <Icon name="plus" width={2.4} />
-          </button>
           <div className="grp3">
             <button onClick={() => goTo(shift(cur, -1))} aria-label="Jour précédent">
               <Icon name="left" width={2.4} />
@@ -501,18 +498,6 @@ export default function App() {
         </aside>
       </main>
 
-      <nav className="dock" aria-label="Navigation">
-        <button className="db" onClick={() => goTo(shift(cur, -1))} aria-label="Jour précédent">
-          <Icon name="left" width={2} />
-        </button>
-        <button className="main" onClick={openForm}>
-          <Icon name="plus" width={2.6} />
-          Ajouter
-        </button>
-        <button className="db" onClick={() => goTo(shift(cur, 1))} aria-label="Jour suivant">
-          <Icon name="right" width={2} />
-        </button>
-      </nav>
 
       {toast && (
         <div className="toast" role="status">
