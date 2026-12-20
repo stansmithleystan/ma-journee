@@ -1,6 +1,11 @@
 # Ma journée
 
-Planificateur de journée en **React Native (CLI, sans Expo)**, adapté de l'artefact web « Ma journée ».
+Planificateur de journée, adapté de l'artefact web « Ma journée », en deux versions :
+
+- **Application mobile** en React Native (CLI, sans Expo) — à la racine
+- **Version web** en React (Vite), mobile first — dans [`web/`](web/)
+
+Les deux partagent la même logique (`src/core.ts`).
 
 On note ce qu'on doit faire aujourd'hui, avec une heure et une catégorie, puis on active l'interrupteur de chaque activité quand elle est faite.
 
@@ -21,9 +26,11 @@ On note ce qu'on doit faire aujourd'hui, avec une heure et une catégorie, puis 
 ```
 App.tsx            point d'entrée (réexporte src/App)
 src/App.tsx        écran principal et logique
-src/data.ts        types, catégories, dates, stockage
+src/core.ts        logique commune (types, catégories, dates, jours)
+src/data.ts        stockage mobile (AsyncStorage)
 src/graphics.tsx   icônes SVG, mascotte, dégradés
 assets/icon.svg    source de l'icône de l'application
+web/               version web React (voir web/README.md)
 ```
 
 ## Lancer l'application
@@ -45,3 +52,11 @@ npm run ios
 ## Icône
 
 Les icônes Android (`android/app/src/main/res/mipmap-*`) et iOS (`ios/MaJournee/Images.xcassets/AppIcon.appiconset`) ont été générées à partir de `assets/icon.svg`.
+
+## Version web
+
+```sh
+cd web
+npm install
+npm run dev
+```
