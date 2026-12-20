@@ -7,6 +7,8 @@ Planificateur de journée, adapté de l'artefact web « Ma journée », en deux 
 
 Les deux partagent la même logique (`src/core.ts`).
 
+**Version web en ligne :** https://stansmithleystan.github.io/ma-journee/ (déployée automatiquement sur GitHub Pages à chaque push sur `main`).
+
 On note ce qu'on doit faire aujourd'hui, avec une heure et une catégorie, puis on active l'interrupteur de chaque activité quand elle est faite.
 
 ## Fonctionnalités
