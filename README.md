@@ -2,7 +2,7 @@
 
 Planificateur de journée, adapté de l'artefact web « Ma journée », en deux versions :
 
-- **Application mobile** en React Native (CLI, sans Expo) — à la racine
+- **Application mobile** en React Native avec Expo (SDK 58) — à la racine
 - **Version web** en React (Vite), mobile first — dans [`web/`](web/)
 
 Les deux partagent la même logique (`src/core.ts`).
@@ -32,28 +32,34 @@ src/core.ts        logique commune (types, catégories, dates, jours)
 src/data.ts        stockage mobile (AsyncStorage)
 src/graphics.tsx   icônes SVG, mascotte, dégradés
 assets/icon.svg    source de l'icône de l'application
+assets/icon.png    icône et écran de démarrage (utilisés par app.json)
+app.json           configuration Expo (nom, icône, identifiants iOS/Android)
 web/               version web React (voir web/README.md)
 ```
 
 ## Lancer l'application
 
-Prérequis : [environnement React Native](https://reactnative.dev/docs/set-up-your-environment) (Node ≥ 22.11, JDK 17, Android SDK, Xcode + CocoaPods pour iOS).
+Prérequis : Node ≥ 22.11.
 
 ```sh
 npm install
-npm start            # Metro
-
-# Android (émulateur ou téléphone branché)
-npm run android
-
-# iOS
-cd ios && bundle install && bundle exec pod install && cd ..   # dossier sans accents dans le chemin !
-npm run ios
+npm start            # serveur Expo : scanner le QR code avec l'app Expo Go
 ```
+
+Pour compiler l'app native (Xcode ou Android Studio nécessaire) :
+
+```sh
+npm run ios          # génère ios/ puis lance sur le simulateur
+npm run android      # génère android/ puis lance sur l'émulateur ou le téléphone
+```
+
+Les dossiers `ios/` et `android/` sont générés par Expo à partir de `app.json` (`npx expo prebuild`) et ne sont pas versionnés.
+
+Autres commandes : `npm test`, `npm run lint`, `npx expo-doctor`.
 
 ## Icône
 
-Les icônes Android (`android/app/src/main/res/mipmap-*`) et iOS (`ios/MaJournee/Images.xcassets/AppIcon.appiconset`) ont été générées à partir de `assets/icon.svg`.
+L'icône (`assets/icon.png`, tirée de `assets/icon.svg`) est déclarée dans `app.json` : Expo génère les icônes iOS et Android au moment du prebuild.
 
 ## Version web
 

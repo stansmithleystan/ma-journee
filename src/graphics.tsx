@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { catOf, COLORS } from './data';
@@ -85,7 +85,7 @@ export function CalendarIcon({ size = 36 }: { size?: number }) {
 }
 
 function useLoop(duration: number, delay = 0) {
-  const v = useRef(new Animated.Value(0)).current;
+  const [v] = useState(() => new Animated.Value(0));
   useEffect(() => {
     const a = Animated.loop(
       Animated.sequence([

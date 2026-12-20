@@ -72,7 +72,9 @@ function Main() {
   const toastT = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const saveT = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const latest = useRef(S);
-  latest.current = S;
+  useEffect(() => {
+    latest.current = S;
+  });
   const nowRef = useRef(now);
   const scroll = useRef<ScrollViewInstance>(null);
   const formY = useRef(0);

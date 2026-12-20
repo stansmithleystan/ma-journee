@@ -1,4 +1,38 @@
 {
-  "name": "MaJournee",
-  "displayName": "Ma journée"
+  "expo": {
+    "name": "Ma journée",
+    "slug": "ma-journee",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0f0f12",
+    "ios": {
+      "bundleIdentifier": "com.majournee",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.majournee",
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0f0f12"
+      }
+    },
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0f0f12"
+        }
+      ]
+    ]
+  }
 }
