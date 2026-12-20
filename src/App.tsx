@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Alert,
+  Animated,
   AppState,
   Platform,
   Pressable,
@@ -38,12 +39,39 @@ import {
   validTime,
 } from './data';
 import { CalendarIcon, CatIcon, GlowFill, GradFill, Icon, Mascot } from './graphics';
+import { Cover, Loader } from './intro';
+
+/** Durée minimale de la page de chargement, pour que l'animation ait le temps d'être vue. */
+const MIN_LOADING_MS = 3000;
 
 export default function App() {
+  const [ready, setReady] = useState(false);
+  const [minDone, setMinDone] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [gone, setGone] = useState(false);
+  const [fade] = useState(() => new Animated.Value(1));
+  useEffect(() => {
+    const id = setTimeout(() => setMinDone(true), MIN_LOADING_MS);
+    return () => clearTimeout(id);
+  }, []);
+  const start = () => {
+    setStarted(true);
+    Animated.timing(fade, { toValue: 0, duration: 450, useNativeDriver: true }).start(() => setGone(true));
+  };
+  const onReady = useCallback(() => setReady(true), []);
+  const loading = !(ready && minDone);
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="light-content" />
-      <Main />
+      <Main onReady={onReady} />
+      {!gone && (
+        <Animated.View
+          style={[StyleSheet.absoluteFill, { opacity: fade, transform: [{ scale: fade.interpolate({ inputRange: [0, 1], outputRange: [1.08, 1] }) }] }]}
+          pointerEvents={started ? 'none' : 'auto'}
+        >
+          {loading ? <Loader /> : <Cover onStart={start} />}
+        </Animated.View>
+      )}
     </SafeAreaProvider>
   );
 }
@@ -58,7 +86,7 @@ const GROUPS: [string, (x: Item) => boolean][] = [
 ];
 const byTime = (a: { time: string }, b: { time: string }) => (a.time || '99').localeCompare(b.time || '99');
 
-function Main() {
+function Main({ onReady }: { onReady: () => void }) {
   const ins = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const [S, setS] = useState<State>({ days: {}, routine: [] });
@@ -94,8 +122,9 @@ function Main() {
     load().then(s => {
       setS(s);
       setLoaded(true);
+      onReady();
     });
-  }, []);
+  }, [onReady]);
   useEffect(() => {
     if (!loaded) {
       return;

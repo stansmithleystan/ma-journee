@@ -13,6 +13,7 @@ On note ce qu'on doit faire aujourd'hui, avec une heure et une catégorie, puis 
 
 ## Fonctionnalités
 
+- Page de chargement de 3 secondes avec un homme qui court (animé), puis page de couverture (mascotte qui bascule en 3D, bouton « Commencer »)
 - Activités du jour rangées par Matin / Après-midi / Soir / Dans la journée
 - Catégories : Travail, Démarches, Sport, Révisions, Maison, Perso
 - Interrupteur « fait », avec l'heure à laquelle l'activité a été faite
@@ -31,6 +32,8 @@ src/App.tsx        écran principal et logique
 src/core.ts        logique commune (types, catégories, dates, jours)
 src/data.ts        stockage mobile (AsyncStorage)
 src/graphics.tsx   icônes SVG, mascotte, dégradés
+src/intro.tsx      page de chargement et page de couverture
+src/runner.tsx     animation du coureur
 assets/icon.svg    source de l'icône de l'application
 assets/icon.png    icône et écran de démarrage (utilisés par app.json)
 app.json           configuration Expo (nom, icône, identifiants iOS/Android)
