@@ -47,7 +47,7 @@ npm start            # Metro
 npm run android
 
 # iOS
-cd ios && bundle install && bundle exec pod install && cd ..
+cd ios && bundle install && bundle exec pod install && cd ..   # dossier sans accents dans le chemin !
 npm run ios
 ```
 
