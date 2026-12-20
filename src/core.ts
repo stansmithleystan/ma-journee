@@ -109,6 +109,28 @@ export const shortLabel = (k: string) => {
   const d = parse(k);
   return `${JC[d.getDay()]} ${d.getDate()}`;
 };
+/** « décembre 2026 » pour le mois (0-11) de l'année donnée. */
+export const monthLabel = (y: number, m: number) => `${MOIS[m]} ${y}`;
+/** Initiales des jours, semaine commençant le lundi. */
+export const WEEK_HEAD = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+/** Cases du mois (semaines du lundi au dimanche) : la clé du jour, ou null pour une case vide. */
+export function monthGrid(y: number, m: number): (string | null)[] {
+  const lead = (new Date(y, m, 1).getDay() + 6) % 7;
+  const days = new Date(y, m + 1, 0).getDate();
+  const cells: (string | null)[] = Array(lead).fill(null);
+  for (let d = 1; d <= days; d++) {
+    cells.push(ymd(new Date(y, m, d)));
+  }
+  while (cells.length % 7) {
+    cells.push(null);
+  }
+  return cells;
+}
+/** Ajoute n mois à (année, mois). */
+export const addMonths = (y: number, m: number, n: number): [number, number] => {
+  const t = y * 12 + m + n;
+  return [Math.floor(t / 12), ((t % 12) + 12) % 12];
+};
 export const fmtTime = (v: string) => {
   const d = v.replace(/\D/g, '').slice(0, 4);
   return d.length > 2 ? d.slice(0, 2) + ':' + d.slice(2) : d;

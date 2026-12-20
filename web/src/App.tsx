@@ -20,6 +20,7 @@ import {
 import type { Item, State } from '../../src/core';
 import { CalendarIcon, CatIcon, Icon, Mascot } from './graphics';
 import { Intro } from './intro';
+import { Calendar } from './calendar';
 
 type Toast = { msg: string; undo: boolean } | null;
 const EMPTY_FORM = { t: '', time: '', cat: CATS[0].name, rep: false };
@@ -124,6 +125,8 @@ export default function App() {
     setCur(k);
     resetForm();
   };
+  const [calOpen, setCalOpen] = useState(false);
+  const marked = new Set(Object.keys(S.days).filter(k => S.days[k].items.length));
 
   // Flèches du clavier pour changer de jour.
   useEffect(() => {
@@ -146,7 +149,7 @@ export default function App() {
   const n = items.filter(x => x.done).length;
   const tot = items.length;
   const pct = tot ? Math.round((n / tot) * 100) : 0;
-  const lab = longLabel(cur);
+  const lab = longLabel(cur) + (cur.slice(0, 4) !== now.slice(0, 4) ? ' ' + cur.slice(0, 4) : '');
   const dateLabel =
     cur === now
       ? "Aujourd'hui, " + lab
@@ -305,7 +308,12 @@ export default function App() {
             <button onClick={() => goTo(shift(cur, -1))} aria-label="Jour précédent">
               <Icon name="left" width={2.4} />
             </button>
-            <button className={cur !== now ? 'on' : ''} onClick={() => goTo(now)}>
+            <button
+              className={cur !== now ? 'on' : ''}
+              onClick={() => setCalOpen(true)}
+              aria-haspopup="dialog"
+              aria-label="Choisir un jour dans le calendrier"
+            >
               Aujourd'hui
             </button>
             <button onClick={() => goTo(shift(cur, 1))} aria-label="Jour suivant">
@@ -511,6 +519,19 @@ export default function App() {
           <span>{toast.msg}</span>
           {toast.undo && <button onClick={undo}>Annuler</button>}
         </div>
+      )}
+
+      {calOpen && (
+        <Calendar
+          value={cur}
+          now={now}
+          marked={marked}
+          onPick={k => {
+            goTo(k);
+            setCalOpen(false);
+          }}
+          onClose={() => setCalOpen(false)}
+        />
       )}
 
       <Intro />

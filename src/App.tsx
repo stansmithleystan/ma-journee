@@ -40,6 +40,7 @@ import {
 } from './data';
 import { CalendarIcon, CatIcon, GlowFill, GradFill, Icon, Mascot } from './graphics';
 import { Cover, Loader } from './intro';
+import { Calendar } from './calendar';
 
 /** Durée minimale de la page de chargement, pour que l'animation ait le temps d'être vue. */
 const MIN_LOADING_MS = 3000;
@@ -178,13 +179,15 @@ function Main({ onReady }: { onReady: () => void }) {
     setCur(k);
     resetForm();
   };
+  const [calOpen, setCalOpen] = useState(false);
+  const marked = new Set(Object.keys(S.days).filter(k => S.days[k].items.length));
 
   const d: Day = getDay(S, cur);
   const items = d.items;
   const n = items.filter(x => x.done).length;
   const tot = items.length;
   const pct = tot ? Math.round((n / tot) * 100) : 0;
-  const lab = longLabel(cur);
+  const lab = longLabel(cur) + (cur.slice(0, 4) !== now.slice(0, 4) ? ' ' + cur.slice(0, 4) : '');
   const dateLabel =
     cur === now
       ? "Aujourd'hui, " + lab
@@ -361,7 +364,12 @@ function Main({ onReady }: { onReady: () => void }) {
             <Pressable style={st.grpBtn} onPress={() => goTo(shift(cur, -1))} accessibilityLabel="Jour précédent">
               <Icon name="left" width={2.4} />
             </Pressable>
-            <Pressable style={[st.grpBtn, cur !== now && st.grpOn]} onPress={() => goTo(now)}>
+            <Pressable
+              style={[st.grpBtn, cur !== now && st.grpOn]}
+              onPress={() => setCalOpen(true)}
+              accessibilityRole="button"
+              accessibilityLabel="Choisir un jour dans le calendrier"
+            >
               <Text style={st.grpTxt}>Aujourd'hui</Text>
             </Pressable>
             <Pressable style={st.grpBtn} onPress={() => goTo(shift(cur, 1))} accessibilityLabel="Jour suivant">
@@ -611,6 +619,19 @@ function Main({ onReady }: { onReady: () => void }) {
           <Icon name="right" size={26} width={2} />
         </Pressable>
       </View>
+
+      {calOpen && (
+        <Calendar
+          value={cur}
+          now={now}
+          marked={marked}
+          onPick={k => {
+            goTo(k);
+            setCalOpen(false);
+          }}
+          onClose={() => setCalOpen(false)}
+        />
+      )}
     </View>
   );
 }

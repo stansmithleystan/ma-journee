@@ -22,6 +22,7 @@ On note ce qu'on doit faire aujourd'hui, avec une heure et une catégorie, puis 
 - Activités récurrentes (« Tous les jours »)
 - « Reporter à demain » pour ce qui n'est pas fait
 - Vue « Ma semaine » et « Bilan du jour »
+- Calendrier (bouton « Aujourd'hui ») pour aller à n'importe quel jour, même lointain
 - Données enregistrées sur l'appareil (AsyncStorage)
 
 ## Structure
@@ -34,6 +35,7 @@ src/data.ts        stockage mobile (AsyncStorage)
 src/graphics.tsx   icônes SVG, mascotte, dégradés
 src/intro.tsx      page de chargement et page de couverture
 src/runner.tsx     animation du coureur
+src/calendar.tsx   calendrier pour choisir un jour
 assets/icon.svg    source de l'icône de l'application
 assets/icon.png    icône et écran de démarrage (utilisés par app.json)
 app.json           configuration Expo (nom, icône, identifiants iOS/Android)
