@@ -19,6 +19,7 @@ import {
 } from '../../src/core';
 import type { Item, State } from '../../src/core';
 import { CalendarIcon, CatIcon, Icon, Mascot } from './graphics';
+import { Intro } from './intro';
 
 type Toast = { msg: string; undo: boolean } | null;
 const EMPTY_FORM = { t: '', time: '', cat: CATS[0].name, rep: false };
@@ -511,6 +512,8 @@ export default function App() {
           {toast.undo && <button onClick={undo}>Annuler</button>}
         </div>
       )}
+
+      <Intro />
     </>
   );
 }
