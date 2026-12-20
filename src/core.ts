@@ -61,11 +61,12 @@ export const CATS: { name: string; color: string; paths: string[] }[] = [
 export const catOf = (c: string) => CATS.find(x => x.name === c) ?? CATS[5];
 
 export const SUG: [string, string, string][] = [
-  ['Déclarer mes heures', 'Travail', '18:00'],
-  ['Envoyer des candidatures', 'Démarches', ''],
-  ['Séance de sport', 'Sport', ''],
-  ['Leçon de langue', 'Révisions', ''],
+  ['Sport', 'Sport', ''],
   ['Courses', 'Maison', ''],
+  ['Danse', 'Sport', ''],
+  ['Cuisine', 'Maison', ''],
+  ['Vaisselle', 'Maison', ''],
+  ['Ménage', 'Maison', ''],
 ];
 
 export const uid = () => Math.random().toString(36).slice(2, 10);
