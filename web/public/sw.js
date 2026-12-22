@@ -32,6 +32,22 @@ function readState() {
   });
 }
 
+/** Note l'heure de réception, affichée dans le bloc « Rappels » : on sait ainsi si le signal est arrivé. */
+function noteReceived() {
+  return new Promise(resolve => {
+    const open = indexedDB.open(DB, 1);
+    open.onupgradeneeded = () => open.result.createObjectStore(STORE);
+    open.onerror = () => resolve();
+    open.onsuccess = () => {
+      const tx = open.result.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(Date.now(), 'lastPush');
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+      tx.onabort = () => resolve();
+    };
+  });
+}
+
 const pad = n => String(n).padStart(2, '0');
 const todayKey = () => {
   const d = new Date();
@@ -82,7 +98,7 @@ async function showReminder() {
   shown.filter(n => n.tag !== tag).forEach(n => n.close());
 }
 
-self.addEventListener('push', e => e.waitUntil(showReminder()));
+self.addEventListener('push', e => e.waitUntil(Promise.all([showReminder(), noteReceived()])));
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();

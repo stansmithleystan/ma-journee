@@ -13,6 +13,20 @@ function idb(): Promise<IDBDatabase> {
   });
 }
 
+/** Heure du dernier rappel reçu par cet appareil (notée par le service worker), ou null. */
+export async function lastPush(): Promise<Date | null> {
+  try {
+    const db = await idb();
+    return await new Promise(resolve => {
+      const get = db.transaction('kv', 'readonly').objectStore('kv').get('lastPush');
+      get.onsuccess = () => resolve(typeof get.result === 'number' ? new Date(get.result) : null);
+      get.onerror = () => resolve(null);
+    });
+  } catch {
+    return null;
+  }
+}
+
 export async function mirrorState(s: State) {
   try {
     const db = await idb();

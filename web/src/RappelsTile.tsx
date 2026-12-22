@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { lastPush } from './miroir';
 import type { RappelState } from './rappels';
 
 // Firebase n'est chargé que pour ce bloc, après l'ouverture du site.
@@ -19,6 +20,19 @@ export function RappelsTile() {
   const [state, setState] = useState<RappelState | 'loading'>('loading');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [last, setLast] = useState<Date | null>(null);
+
+  // Relu à chaque retour sur l'appli : un rappel a pu arriver entre-temps.
+  useEffect(() => {
+    const read = () => {
+      if (document.visibilityState === 'visible') {
+        lastPush().then(setLast);
+      }
+    };
+    read();
+    document.addEventListener('visibilitychange', read);
+    return () => document.removeEventListener('visibilitychange', read);
+  }, []);
 
   useEffect(() => {
     lib()
@@ -49,6 +63,13 @@ export function RappelsTile() {
     <section className="tile">
       <h2>Rappels</h2>
       <p className="rap-txt">{TEXT[state]}</p>
+      {state === 'on' && (
+        <p className="rap-txt">
+          {last
+            ? `Dernier rappel reçu par cet appareil : ${last.toLocaleString('fr-FR', { weekday: 'long', hour: '2-digit', minute: '2-digit' })}.`
+            : 'Aucun rappel reçu par cet appareil pour l’instant.'}
+        </p>
+      )}
       {state === 'off' && (
         <button className="go rap-btn" onClick={() => run(true)} disabled={busy}>
           {busy ? 'Activation…' : 'Activer les rappels'}
