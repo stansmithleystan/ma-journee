@@ -23,6 +23,7 @@ On note ce qu'on doit faire aujourd'hui, avec une heure et une catégorie, puis 
 - « Reporter à demain » pour ce qui n'est pas fait
 - Vue « Ma semaine » et « Bilan du jour »
 - Calendrier (bouton « Aujourd'hui ») pour aller à n'importe quel jour, même lointain
+- Rappels push (site / PWA) à 9h, 12h, 15h, 18h et 21h avec ce qu'il reste à faire
 - Données enregistrées sur l'appareil (AsyncStorage)
 
 ## Structure
@@ -40,6 +41,7 @@ assets/icon.svg    source de l'icône de l'application
 assets/icon.png    icône et écran de démarrage (utilisés par app.json)
 app.json           configuration Expo (nom, icône, identifiants iOS/Android)
 web/               version web React (voir web/README.md)
+firebase/          règles Firestore et Cloud Function des rappels push
 ```
 
 ## Lancer l'application
@@ -65,6 +67,18 @@ Autres commandes : `npm test`, `npm run lint`, `npx expo-doctor`.
 ## Icône
 
 L'icône (`assets/icon.png`, tirée de `assets/icon.svg`) est déclarée dans `app.json` : Expo génère les icônes iOS et Android au moment du prebuild.
+
+## Rappels push (version web)
+
+Le bloc « Rappels » du site inscrit le téléphone (Firebase Cloud Messaging, collection Firestore `rappels`).
+La Cloud Function planifiée `rappels` (`firebase/functions`, us-central1) envoie un signal à 9h, 12h, 15h, 18h et 21h, heure de Paris ;
+le service worker (`web/public/sw.js`) affiche ce qui reste à faire à partir de la liste gardée sur l'appareil.
+Sur iPhone, il faut d'abord ajouter le site à l'écran d'accueil (iOS 16.4 ou plus).
+
+```sh
+cd firebase
+npx firebase-tools deploy --only functions,firestore:rules
+```
 
 ## Version web
 

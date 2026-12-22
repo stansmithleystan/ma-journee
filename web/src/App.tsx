@@ -21,6 +21,8 @@ import type { Item, State } from '../../src/core';
 import { CalendarIcon, CatIcon, Icon, Mascot } from './graphics';
 import { Intro } from './intro';
 import { Calendar } from './calendar';
+import { mirrorState } from './miroir';
+import { RappelsTile } from './RappelsTile';
 
 type Toast = { msg: string; undo: boolean } | null;
 const EMPTY_FORM = { t: '', time: '', cat: CATS[0].name, rep: false };
@@ -61,6 +63,7 @@ export default function App() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
         setSaveErr(false);
+        void mirrorState(S);
       } catch {
         setSaveErr(true);
       }
@@ -495,6 +498,7 @@ export default function App() {
               Ces activités s'ajoutent toutes seules à chaque nouvelle journée. Coche « Tous les jours » en ajoutant une activité pour la mettre ici.
             </p>
           </section>
+          <RappelsTile />
         </aside>
       </main>
 

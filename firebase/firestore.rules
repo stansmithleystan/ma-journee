@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Ma journée : le site enregistre seulement l'adresse de notification du téléphone.
+// Personne ne peut lire cette liste depuis le site ; seule la Cloud Function
+// des rappels (firebase/functions) y a accès.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rappels/{token} {
+      allow read: if false;
+      allow create, update: if request.resource.data.keys().hasOnly(['token', 'updatedAt'])
+        && request.resource.data.token == token
+        && token.size() < 1000;
+      allow delete: if true;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
