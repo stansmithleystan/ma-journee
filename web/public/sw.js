@@ -64,20 +64,25 @@ function message(info) {
   return `Il te reste ${n} chose${n > 1 ? 's' : ''} à faire : ${names.join(', ')}${more}.`;
 }
 
-self.addEventListener('push', e => {
-  e.waitUntil(
-    readState().then(state =>
-      self.registration.showNotification('Ma journée', {
-        body: message(leftToday(state)),
-        icon: 'icon-192.png',
-        badge: 'icon-192.png',
-        tag: 'rappel',
-        renotify: true,
-        lang: 'fr',
-      }),
-    ),
-  );
-});
+/**
+ * Chaque rappel a sa propre étiquette : avec une étiquette commune, l'iPhone peut remplacer
+ * l'ancien rappel sans bannière ni son. On retire ensuite les anciens pour n'en garder qu'un.
+ */
+async function showReminder() {
+  const state = await readState();
+  const tag = `rappel-${Date.now()}`;
+  await self.registration.showNotification('Ma journée', {
+    body: message(leftToday(state)),
+    icon: 'icon-192.png',
+    badge: 'icon-192.png',
+    tag,
+    lang: 'fr',
+  });
+  const shown = await self.registration.getNotifications().catch(() => []);
+  shown.filter(n => n.tag !== tag).forEach(n => n.close());
+}
+
+self.addEventListener('push', e => e.waitUntil(showReminder()));
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();
