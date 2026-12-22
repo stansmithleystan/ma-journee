@@ -1,6 +1,6 @@
 /* Ma journée — service worker des rappels.
  *
- * À 9h, 12h, 15h, 18h et 21h, la Cloud Function « rappels » (firebase/functions) envoie
+ * Toutes les 2 heures, de 9h à 21h, la Cloud Function « rappels » (firebase/functions) envoie
  * un simple signal par Firebase Cloud Messaging. Ce fichier le reçoit, lit la liste du
  * jour enregistrée sur l'appareil (IndexedDB, recopiée par le site) et affiche ce qui
  * reste à faire. Les activités ne quittent jamais l'appareil.

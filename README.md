@@ -23,7 +23,7 @@ On note ce qu'on doit faire aujourd'hui, avec une heure et une catégorie, puis 
 - « Reporter à demain » pour ce qui n'est pas fait
 - Vue « Ma semaine » et « Bilan du jour »
 - Calendrier (bouton « Aujourd'hui ») pour aller à n'importe quel jour, même lointain
-- Rappels push (site / PWA) à 9h, 12h, 15h, 18h et 21h avec ce qu'il reste à faire
+- Rappels push (site / PWA) toutes les 2 heures, de 9h à 21h avec ce qu'il reste à faire
 - Données enregistrées sur l'appareil (AsyncStorage)
 
 ## Structure
@@ -71,7 +71,7 @@ L'icône (`assets/icon.png`, tirée de `assets/icon.svg`) est déclarée dans `a
 ## Rappels push (version web)
 
 Le bloc « Rappels » du site inscrit le téléphone (Firebase Cloud Messaging, collection Firestore `rappels`).
-La Cloud Function planifiée `rappels` (`firebase/functions`, us-central1) envoie un signal à 9h, 12h, 15h, 18h et 21h, heure de Paris ;
+La Cloud Function planifiée `rappels` (`firebase/functions`, us-central1) envoie un signal toutes les 2 heures, de 9h à 21h, heure de Paris ;
 le service worker (`web/public/sw.js`) affiche ce qui reste à faire à partir de la liste gardée sur l'appareil.
 Sur iPhone, il faut d'abord ajouter le site à l'écran d'accueil (iOS 16.4 ou plus).
 

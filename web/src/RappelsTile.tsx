@@ -10,11 +10,11 @@ const TEXT: Record<RappelState | 'loading', string> = {
   'install-first':
     "Sur iPhone, ajoute d'abord le site à l'écran d'accueil (bouton Partager, puis « Sur l'écran d'accueil »), puis ouvre-le depuis l'icône.",
   blocked: 'Les notifications sont bloquées pour ce site. Autorise-les dans les réglages du téléphone, puis reviens ici.',
-  off: "Reçois un rappel de ce qu'il te reste à faire à 9h, 12h, 15h, 18h et 21h.",
-  on: 'Rappels activés : à 9h, 12h, 15h, 18h et 21h, tu reçois ce qu’il te reste à faire.',
+  off: "Reçois un rappel de ce qu'il te reste à faire toutes les 2 heures, de 9h à 21h.",
+  on: 'Rappels activés : toutes les 2 heures, de 9h à 21h, tu reçois ce qu’il te reste à faire.',
 };
 
-/** Bloc « Rappels » : activer ou couper les notifications toutes les 3 heures. */
+/** Bloc « Rappels » : activer ou couper les notifications toutes les 2 heures. */
 export function RappelsTile() {
   const [state, setState] = useState<RappelState | 'loading'>('loading');
   const [busy, setBusy] = useState(false);

@@ -1,7 +1,7 @@
 /**
  * Ma journée — envoi des rappels push.
  *
- * Cloud Scheduler déclenche cette fonction à 9h, 12h, 15h, 18h et 21h (heure de Paris).
+ * Cloud Scheduler déclenche cette fonction toutes les 2 heures, de 9h à 21h (heure de Paris).
  * Elle envoie un signal par Firebase Cloud Messaging à chaque appareil inscrit
  * (collection Firestore « rappels », remplie par le site). Le téléphone affiche
  * lui-même ce qui reste à faire (web/public/sw.js) : les activités ne quittent pas l'appareil.
@@ -18,7 +18,7 @@ initializeApp();
 const MORTS = ['messaging/registration-token-not-registered', 'messaging/invalid-registration-token'];
 
 export const rappels = onSchedule(
-  { schedule: '0 9,12,15,18,21 * * *', timeZone: 'Europe/Paris', region: 'us-central1', retryCount: 0 },
+  { schedule: '0 9-21/2 * * *', timeZone: 'Europe/Paris', region: 'us-central1', retryCount: 0 },
   async () => {
     const db = getFirestore();
     const tokens = (await db.collection('rappels').get()).docs.map(d => d.id);

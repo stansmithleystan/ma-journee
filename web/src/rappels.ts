@@ -1,5 +1,5 @@
 /**
- * Rappels toutes les 3 heures (9h-21h) par Firebase Cloud Messaging.
+ * Rappels toutes les 2 heures (9h-21h) par Firebase Cloud Messaging.
  *
  * - Le site enregistre l'adresse de notification du téléphone dans Firestore (rappels/{token}).
  * - La Cloud Function planifiée (firebase/functions) envoie un signal à chaque adresse.
